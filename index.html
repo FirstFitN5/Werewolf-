@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werewolf Game Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        overflow: hidden;
+    }
+    
+    .header {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        color: white;
+        text-align: center;
+        padding: 30px;
+        font-size: 2.5em;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .role-selection {
+        text-align: center;
+        padding: 50px;
+    }
+    
+    .role-buttons {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .role-btn {
+        padding: 20px 40px;
+        font-size: 1.5em;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .player-btn {
+        background: linear-gradient(45deg, #4CAF50, #45a049);
+        color: white;
+    }
+    
+    .gm-btn {
+        background: linear-gradient(45deg, #f44336, #d32f2f);
+        color: white;
+    }
+    
+    .role-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .login-form {
+        text-align: center;
+        padding: 50px;
+    }
+    
+    .form-group {
+        margin: 20px 0;
+    }
+    
+    .form-group input {
+        padding: 15px;
+        font-size: 1.2em;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+    }
+    
+    .form-group button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        background: linear-gradient(45deg, #2196F3, #1976D2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .form-group button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .gm-setup {
+        padding: 30px;
+    }
+    
+    .role-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+    
+    .category {
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .villagers {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        border: 3px solid #2196F3;
+    }
+    
+    .werewolves {
+        background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        border: 3px solid #f44336;
+    }
+    
+    .others {
+        background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+        border: 3px solid #9c27b0;
+    }
+    
+    .category h3 {
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+    }
+    
+    .role-setup {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 10px;
+    }
+    
+    .role-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: rgba(255,255,255,0.7);
+        border-radius: 8px;
+        margin: 5px 0;
+    }
+    
+    .role-item input {
+        width: 60px;
+        padding: 5px;
+        text-align: center;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+    }
+    
+    .start-game-btn {
+        display: block;
+        width: 200px;
+        margin: 30px auto;
+        padding: 15px;
+        font-size: 1.5em;
+        background: linear-gradient(45deg, #4CAF50, #45a049);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .start-game-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .player-selection {
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .available-roles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 30px 0;
+    }
+    
+    .role-card {
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid transparent;
+        font-weight: bold;
+    }
+    
+    .role-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .role-card.selected {
+        border-color: #ff6b6b;
+        transform: scale(1.05);
+    }
+    
+    .role-card.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    .game-board {
+        padding: 20px;
+    }
+    
+    .game-controls {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        border-radius: 15px;
+    }
+    
+    .day-night-btn {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        margin: 0 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .day-btn {
+        background: linear-gradient(45deg, #FFC107, #FF9800);
+        color: white;
+    }
+    
+    .night-btn {
+        background: linear-gradient(45deg, #3F51B5, #303F9F);
+        color: white;
+    }
+    
+    .players-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .player-card {
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        border: 3px solid;
+    }
+    
+    .player-card.villager {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        border-color: #2196F3;
+    }
+    
+    .player-card.werewolf {
+        background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        border-color: #f44336;
+    }
+    
+    .player-card.other {
+        background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+        border-color: #9c27b0;
+    }
+    
+    .player-name {
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    
+    .player-role {
+        font-size: 0.9em;
+        color: #666;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    
+    .player-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+    
+    .action-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+    }
+    
+    .vote-btn {
+        background: #4CAF50;
+        color: white;
+    }
+    
+    .skill-btn {
+        background: #FF9800;
+        color: white;
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    
+    .vote-info {
+        text-align: center;
+        font-size: 0.9em;
+        color: #666;
+    }
+    
+    .vote-count {
+        background: #f44336;
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+    
+    .notifications {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+    
+    .notification {
+        background: #4CAF50;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        animation: slideIn 0.5s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    .hidden {
+        display: none;
+    }
+    
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+        background: rgba(255,255,255,0.3);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn hidden" onclick="goBack()">← กลับ</button>
+            🐺 Werewolf Game Helper 🌙
+        </div>
+
+```
+    <!-- Role Selection Screen -->
+    <div id="roleSelection" class="role-selection">
+        <h2 style="margin-bottom: 30px; color: #333;">เลือกบทบาทของคุณ</h2>
+        <div class="role-buttons">
+            <button class="role-btn player-btn" onclick="selectRole('player')">
+                👥 Players<br><small>ผู้เล่น</small>
+            </button>
+            <button class="role-btn gm-btn" onclick="selectRole('gm')">
+                🎯 Game Master<br><small>ผู้คุมเกม</small>
+            </button>
+        </div>
+    </div>
+    
+    <!-- GM Login -->
+    <div id="gmLogin" class="login-form hidden">
+        <h2 style="margin-bottom: 30px; color: #333;">เข้าสู่ระบบ Game Master</h2>
+        <div class="form-group">
+            <input type="password" id="gmPassword" placeholder="รหัสผ่าน GM">
+        </div>
+        <div class="form-group">
+            <button onclick="loginGM()">เข้าสู่ระบบ</button>
+        </div>
+    </div>
+    
+    <!-- Player Login -->
+    <div id="playerLogin" class="login-form hidden">
+        <h2 style="margin-bottom: 30px; color: #333;">กรอกชื่อผู้เล่น</h2>
+        <div class="form-group">
+            <input type="text" id="playerName" placeholder="ชื่อของคุณ">
+        </div>
+        <div class="form-group">
+            <button onclick="enterGame()">เข้าเกม</button>
+        </div>
+    </div>
+    
+    <!-- GM Setup -->
+    <div id="gmSetup" class="gm-setup hidden">
+        <h2 style="text-align: center; margin-bottom: 30px; color: #333;">ตั้งค่าบทบาท</h2>
+        
+        <div class="role-categories">
+            <div class="category villagers">
+                <h3>🏘️ ฝ่ายชาวบ้าน</h3>
+                <div class="role-setup" id="villagersSetup"></div>
+            </div>
+            
+            <div class="category werewolves">
+                <h3>🐺 ฝ่ายร้าย</h3>
+                <div class="role-setup" id="werewolvesSetup"></div>
+            </div>
+            
+            <div class="category others">
+                <h3>🔮 ฝ่ายอื่นๆ</h3>
+                <div class="role-setup" id="othersSetup"></div>
+            </div>
+        </div>
+        
+        <button class="start-game-btn" onclick="startGame()">🎮 เริ่มเกม</button>
+    </div>
+    
+    <!-- Player Role Selection -->
+    <div id="playerSelection" class="player-selection hidden">
+        <h2 style="margin-bottom: 20px; color: #333;">เลือกบทบาทของคุณ</h2>
+        <p style="color: #666; margin-bottom: 30px;">คลิกเพื่อเลือกบทบาทที่คุณต้องการ</p>
+        <div id="availableRoles" class="available-roles"></div>
+    </div>
+    
+    <!-- Game Board -->
+    <div id="gameBoard" class="game-board hidden">
+        <div class="game-controls">
+            <button class="day-night-btn day-btn" onclick="setDayNight('day')">☀️ กลางวัน</button>
+            <button class="day-night-btn night-btn" onclick="setDayNight('night')">🌙 กลางคืน</button>
+            <div style="margin-top: 15px;">
+                <strong id="currentPhase">กลางวัน</strong>
+            </div>
+        </div>
+        
+        <div id="playersGrid" class="players-grid"></div>
+    </div>
+</div>
+
+<div id="notifications" class="notifications"></div>
+
+<script>
+    // Game state
+    let gameState = {
+        isGM: false,
+        playerName: '',
+        players: [],
+        roles: {},
+        currentPhase: 'day',
+        votes: {}
+    };
+    
+    // Role definitions
+    const roleDefinitions = {
+        villagers: [
+            'ชาวบ้าน', 'เทพยากรณ์', 'จอมเวท', 'กามเทพ', 'บอดี้การ์ด', 
+            'ญาณทิพย์', 'ขี้เมา', 'เจ้าชาย', 'นักบวช', 'นักสืบเรื่อง', 
+            'ตัวป่วน', 'แม่มด', 'แม่หมอ', 'ศิษย์เทพยากรณ์', 'นายกเทศมนตรี', 
+            'นายพราน', 'ผู้ป่วยติดเชื้อ', 'ผู้รักสันติ', 'พรายกระซิบ', 
+            'ภราดรแห่งเมสัน', 'ภูตจำแลง', 'ลูกครึ่งหมาป่า', 'หนุ่มถึก', 'ไอ้ทึ่ม'
+        ],
+        werewolves: [
+            'มนุษย์หมาป่า', 'มนุษย์หมาป่าเดียวดาย', 'ลูกมนุษย์หมาป่า', 
+            'สมุนรับใช้', 'นางปีศาจ', 'อันธพาล', 'ผู้ต้องคำสาป'
+        ],
+        others: [
+            'ยาจก', 'แวมไพร์', 'เจ้าลัทธิ'
+        ]
+    };
+    
+    let currentScreen = '';
+    
+    function selectRole(role) {
+        currentScreen = 'roleSelection';
+        document.getElementById('roleSelection').classList.add('hidden');
+        document.querySelector('.back-btn').classList.remove('hidden');
+        
+        if (role === 'gm') {
+            document.getElementById('gmLogin').classList.remove('hidden');
+        } else {
+            document.getElementById('playerLogin').classList.remove('hidden');
+        }
+    }
+    
+    function loginGM() {
+        const password = document.getElementById('gmPassword').value;
+        if (password === 'Firstlnwza') {
+            gameState.isGM = true;
+            document.getElementById('gmLogin').classList.add('hidden');
+            document.getElementById('gmSetup').classList.remove('hidden');
+            setupRoleConfiguration();
+            showNotification('เข้าสู่ระบบ GM สำเร็จ!');
+        } else {
+            showNotification('รหัสผ่านไม่ถูกต้อง!', 'error');
+        }
+    }
+    
+    function enterGame() {
+        const name = document.getElementById('playerName').value.trim();
+        if (name) {
+            gameState.playerName = name;
+            document.getElementById('playerLogin').classList.add('hidden');
+            
+            // Check if game is started
+            if (Object.keys(gameState.roles).length > 0) {
+                document.getElementById('playerSelection').classList.remove('hidden');
+                displayAvailableRoles();
+            } else {
+                showNotification('รอ Game Master ตั้งค่าเกม...', 'info');
+            }
+        } else {
+            showNotification('กรุณากรอกชื่อ!', 'error');
+        }
+    }
+    
+    function setupRoleConfiguration() {
+        const categories = ['villagers', 'werewolves', 'others'];
+        
+        categories.forEach(category => {
+            const container = document.getElementById(category + 'Setup');
+            container.innerHTML = '';
+            
+            roleDefinitions[category].forEach(role => {
+                const roleItem = document.createElement('div');
+                roleItem.className = 'role-item';
+                roleItem.innerHTML = `
+                    <span>${role}</span>
+                    <input type="number" min="0" max="10" value="0" 
+                           onchange="updateRoleCount('${role}', this.value)">
+                `;
+                container.appendChild(roleItem);
+            });
+        });
+    }
+    
+    function updateRoleCount(role, count) {
+        gameState.roles[role] = parseInt(count) || 0;
+    }
+    
+    function startGame() {
+        const totalRoles = Object.values(gameState.roles).reduce((a, b) => a + b, 0);
+        if (totalRoles === 0) {
+            showNotification('กรุณาตั้งค่าบทบาทอย่างน้อย 1 บทบาท!', 'error');
+            return;
+        }
+        
+        document.getElementById('gmSetup').classList.add('hidden');
+        document.getElementById('gameBoard').classList.remove('hidden');
+        showNotification('เกมเริ่มแล้ว! ผู้เล่นสามารถเข้าร่วมได้');
+    }
+    
+    function displayAvailableRoles() {
+        const container = document.getElementById('availableRoles');
+        container.innerHTML = '';
+        
+        Object.entries(gameState.roles).forEach(([role, count]) => {
+            if (count > 0) {
+                const usedCount = gameState.players.filter(p => p.role === role).length;
+                const available = count - usedCount;
+                
+                if (available > 0) {
+                    const roleCard = document.createElement('div');
+                    let category = 'other';
+                    if (roleDefinitions.villagers.includes(role)) category = 'villager';
+                    else if (roleDefinitions.werewolves.includes(role)) category = 'werewolf';
+                    
+                    roleCard.className = `role-card ${category}`;
+                    roleCard.innerHTML = `
+                        <div style="font-size: 1.1em; margin-bottom: 5px;">${role}</div>
+                        <div style="font-size: 0.9em; color: #666;">เหลือ: ${available}</div>
+                    `;
+                    roleCard.onclick = () => selectPlayerRole(role);
+                    container.appendChild(roleCard);
+                }
+            }
+        });
+    }
+    
+    function selectPlayerRole(role) {
+        const player = {
+            name: gameState.playerName,
+            role: role,
+            id: Date.now() + Math.random(),
+            votes: 0,
+            votedFor: null
+        };
+        
+        gameState.players.push(player);
+        document.getElementById('playerSelection').classList.add('hidden');
+        document.getElementById('gameBoard').classList.remove('hidden');
+        
+        showNotification(`คุณได้รับบทบาท: ${role}`);
+        updateGameBoard();
+    }
+    
+    function updateGameBoard() {
+        const container = document.getElementById('playersGrid');
+        container.innerHTML = '';
+        
+        gameState.players.forEach(player => {
+            const playerCard = document.createElement('div');
+            let category = 'other';
+            if (roleDefinitions.villagers.includes(player.role)) category = 'villager';
+            else if (roleDefinitions.werewolves.includes(player.role)) category = 'werewolf';
+            
+            playerCard.className = `player-card ${category}`;
+            
+            const isCurrentPlayer = player.name === gameState.playerName;
+            const showRole = gameState.isGM;
+            
+            playerCard.innerHTML = `
+                <div class="player-name">${player.name}</div>
+                ${showRole ? `<div class="player-role">${player.role}</div>` : ''}
+                ${!gameState.isGM && !isCurrentPlayer ? `
+                    <div class="player-actions">
+                        <button class="action-btn vote-btn" onclick="voteFor('${player.id}')">
+                            🗳️ โหวต
+                        </button>
+                    </div>
+                ` : ''}
+                ${!gameState.isGM && isCurrentPlayer ? `
+                    <div class="player-actions">
+                        <button class="action-btn skill-btn" onclick="useSkill()">
+                            ✨ ใช้สกิล
+                        </button>
+                    </div>
+                ` : ''}
+                <div class="vote-info">
+                    ${player.votedFor ? `โหวต: ${gameState.players.find(p => p.id === player.votedFor)?.name}` : ''}
+                    ${player.votes > 0 ? `<span class="vote-count">${player.votes}</span>` : ''}
+                </div>
+            `;
+            
+            container.appendChild(playerCard);
+        });
+    }
+    
+    function voteFor(targetId) {
+        const currentPlayer = gameState.players.find(p => p.name === gameState.playerName);
+        if (currentPlayer && currentPlayer.votedFor !== targetId) {
+            // Remove previous vote
+            if (currentPlayer.votedFor) {
+                const prevTarget = gameState.players.find(p => p.id === currentPlayer.votedFor);
+                if (prevTarget) prevTarget.votes--;
+            }
+            
+            // Add new vote
+            const target = gameState.players.find(p => p.id === targetId);
+            if (target) {
+                target.votes++;
+                currentPlayer.votedFor = targetId;
+                showNotification(`คุณโหวต: ${target.name}`);
+                updateGameBoard();
+            }
+        }
+    }
+    
+    function useSkill() {
+        showNotification('คุณได้ใช้ความสามารถพิเศษ!');
+        if (gameState.isGM) {
+            showNotification(`${gameState.playerName} ใช้ความสามารถ!`, 'info');
+        }
+    }
+    
+    function setDayNight(phase) {
+        gameState.currentPhase = phase;
+        document.getElementById('currentPhase').textContent = phase === 'day' ? 'กลางวัน' : 'กลางคืน';
+        showNotification(`เปลี่ยนเป็น${phase === 'day' ? 'กลางวัน' : 'กลางคืน'}!`);
+    }
+    
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        if (type === 'error') notification.style.background = '#f44336';
+        else if (type === 'info') notification.style.background = '#2196F3';
+        
+        notification.textContent = message;
+        document.getElementById('notifications').appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+    
+    function goBack() {
+        const screens = ['roleSelection', 'gmLogin', 'playerLogin', 'gmSetup', 'playerSelection'];
+        screens.forEach(screen => {
+            document.getElementById(screen).classList.add('hidden');
+        });
+        
+        document.getElementById('roleSelection').classList.remove('hidden');
+        document.querySelector('.back-btn').classList.add('hidden');
+        currentScreen = '';
+    }
+    
+    // Initialize the game
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-update game board every 2 seconds for real-time sync
+        setInterval(updateGameBoard, 2000);
+    });
+    
+    // Handle Enter key for inputs
+    document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            if (!document.getElementById('gmLogin').classList.contains('hidden')) {
+                loginGM();
+            } else if (!document.getElementById('playerLogin').classList.contains('hidden')) {
+                enterGame();
+            }
+        }
+    });
+</script>
+```
+
+</body>
+</html>
